@@ -247,3 +247,53 @@ Alur kerja:
    - **Penjelasan ke dosen:** **LULUS**. Seluruh data yang sudah tersimpan di database KoeTirta bersih dan tidak ada satu pun data yatim.
 
 ---
+
+## Urutan 2 — 23083000015 – Daeven Natan Revo SM
+
+### A. Tabel yang Dibuat & Dikelola (PIC Entitas)
+1. **`categories`** *(5 baris)* — Menyimpan kategori produk kopi.
+   - *Constraint:* `PK (id)`, `UNIQUE (slug)`, `NOT NULL (name, slug, is_active)`.
+2. **`products`** *(9 baris)* — Menyimpan master produk kopi beserta harga dasar.
+   - *Constraint:* `PK (id)`, `FK category_id → categories(id) ON DELETE RESTRICT`, `UNIQUE (slug)`, `NOT NULL (name, slug, base_price, is_available)`.
+
+### B. Bagian Pengujian: Skenario 2 — Constraint Unik, NOT NULL & CHECK
+*Tujuan: Membuktikan database menolak data kembar, menolak data wajib yang kosong, dan menolak nilai yang melanggar aturan bisnis.*
+
+1. **Uji 2a — `INSERT users` dengan email duplikat `'aryasantoso712@gmail.com'` (Gambar 2.1)**
+   - **Fungsi query:** Mencoba mendaftarkan user baru dengan email yang sudah dipakai akun lain.
+   - **Hasil:** **ERROR** (`SQLSTATE 23505` — `users_email_key`).
+   - **Penjelasan ke dosen:** **LULUS**. Aturan `UNIQUE` menjaga satu email hanya untuk satu akun.
+2. **Uji 2b — `INSERT product_variants` dengan SKU duplikat `'KT-AREN-IR-NS'` (Gambar 2.1)**
+   - **Fungsi query:** Mencoba menambahkan varian kopi baru dengan kode SKU yang sudah terdaftar.
+   - **Hasil:** **ERROR** (`SQLSTATE 23505` — `product_variants_sku_key`).
+   - **Penjelasan ke dosen:** **LULUS**. Kode SKU sebagai identitas unik barang tidak boleh ganda.
+3. **Uji 2c — `INSERT orders` dengan `order_number` duplikat `'KT-20261116-0001'` (Gambar 2.1)**
+   - **Fungsi query:** Mencoba membuat pesanan baru dengan nomor nota yang sudah dipakai transaksi sebelumnya.
+   - **Hasil:** **ERROR** (`SQLSTATE 23505` — `orders_order_number_key`).
+   - **Penjelasan ke dosen:** **LULUS**. Setiap transaksi dijamin memiliki nomor nota unik.
+4. **Uji 2d — `INSERT users` dengan `name = NULL` (Gambar 2.1)**
+   - **Fungsi query:** Mencoba menyimpan akun user baru tanpa mengisi nama.
+   - **Hasil:** **ERROR** (`SQLSTATE 23502` — `not-null constraint`).
+   - **Penjelasan ke dosen:** **LULUS**. Kolom wajib (`NOT NULL`) tidak bisa dikosongkan.
+5. **Uji 2e-1 — `INSERT order_items` dengan `quantity = 0` (Gambar 2.2)**
+   - **Fungsi query:** Mencoba memesan barang dengan jumlah `0`.
+   - **Hasil:** **ERROR** (`SQLSTATE 23514` — `order_items_quantity_check`).
+   - **Penjelasan ke dosen:** **LULUS**. Aturan `CHECK (quantity > 0)` mewajibkan jumlah beli minimal 1.
+6. **Uji 2e-2 — `INSERT product_variants` dengan `stock = -5` (Gambar 2.2)**
+   - **Fungsi query:** Mencoba memasukkan stok barang bernilai negatif (`-5`).
+   - **Hasil:** **ERROR** (`SQLSTATE 23514` — `product_variants_stock_check`).
+   - **Penjelasan ke dosen:** **LULUS**. Aturan `CHECK (stock >= 0)` mencegah stok minus.
+7. **Uji 2e-3 — `INSERT orders` dengan `status = 'status_tidak_valid'` (Gambar 2.2)**
+   - **Fungsi query:** Mencoba memasukkan status pesanan sembarangan di luar 6 status resmi.
+   - **Hasil:** **ERROR** (`SQLSTATE 23514` — `orders_status_check`).
+   - **Penjelasan ke dosen:** **LULUS**. Status pesanan dijaga agar hanya menerima 6 nilai sah (`pending_payment`, `waiting_verification`, `processing`, `ready_for_pickup`, `completed`, `cancelled`).
+8. **Uji 2e-4 — `INSERT payments` dengan `status = 'status_salah'` (Gambar 2.2)**
+   - **Fungsi query:** Mencoba memasukkan status pembayaran di luar `pending`, `verified`, `rejected`.
+   - **Hasil:** **ERROR** (`SQLSTATE 23514` — `payments_status_check`).
+   - **Penjelasan ke dosen:** **LULUS**. Status pembayaran hanya menerima nilai resmi.
+9. **Uji 2f — Audit Format Email Eksisting dengan Regex (Gambar 2.2)**
+   - **Fungsi query:** Mencari apakah ada email pada tabel `users` yang formatnya tidak valid atau typo (misal `.coom`).
+   - **Hasil:** **BERHASIL** dengan **`0 baris`** (`No result`).
+   - **Penjelasan ke dosen:** Seluruh 8 email eksisting sudah valid, namun database belum punya `CHECK` format email di DDL sehingga kami sarankan ditambah pada rekomendasi.
+
+---
