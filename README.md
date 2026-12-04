@@ -212,3 +212,38 @@ Alur kerja:
 - [ ] Pengelolaan pesanan
 - [ ] Manajemen role
 - [ ] Pengujian dan integrasi
+
+## Urutan 1 — 23083000006 – Muhammad Arya S
+
+### A. Tugas Pembukaan
+- Membuka presentasi, memperkenalkan anggota Kelompok 2, menjelaskan singkat sistem **KoeTirta** (toko kopi online dengan 9 tabel di PostgreSQL), dan menjelaskan tujuan Tugas 6 (menguji apakah database mampu menjaga kebenaran dan keutuhan data secara otomatis).
+
+### B. Tabel yang Dibuat & Dikelola (PIC Entitas)
+1. **`roles`** *(3 baris)* — Menyimpan daftar peran pengguna (`user`, `admin`, `super admin`).
+   - *Constraint:* `PK (id)`, `UNIQUE (name)`, `NOT NULL (name)`.
+2. **`users`** *(8 baris)* — Menyimpan data akun pengguna & login Google.
+   - *Constraint:* `PK (id)`, `FK role_id → roles(id) ON DELETE RESTRICT`, `UNIQUE (email, google_id)`, `NOT NULL (name, email, role_id, is_active)`.
+3. **`role_change_logs`** *(5 baris)* — Menyimpan riwayat perubahan peran user.
+   - *Constraint:* `PK (id)`, `FK user_id → users(id) ON DELETE CASCADE`, `FK changed_by → users(id) ON DELETE SET NULL`, `FK old_role_id & new_role_id → roles(id) ON DELETE RESTRICT`.
+
+### C. Bagian Pengujian: Skenario 1 — Integritas Referensial (Foreign Key)
+*Tujuan: Membuktikan data anak tidak boleh merujuk ke induk fiktif, induk yang masih dipakai tidak bisa dihapus sembarangan, dan tidak ada data yatim (orphan).*
+
+1. **Uji 1a — `INSERT orders` dengan `user_id = 9999` (Gambar 1.1)**
+   - **Fungsi query:** Mencoba membuat pesanan baru atas nama user dengan ID `9999` (tidak ada di tabel `users`).
+   - **Hasil:** **ERROR** (`SQLSTATE 23503` — `orders_user_id_fkey`).
+   - **Penjelasan ke dosen:** Error ini berarti **LULUS**. Karena `orders.user_id` punya Foreign Key ke `users.id`, database langsung menolak pesanan "hantu" yang tidak punya pembeli.
+2. **Uji 1b — `INSERT order_items` dengan `variant_id = 9999` (Gambar 1.1)**
+   - **Fungsi query:** Mencoba memasukkan item belanjaan dengan varian produk ID `9999` yang tidak terdaftar di `product_variants`.
+   - **Hasil:** **ERROR** (`SQLSTATE 23503` — `order_items_variant_id_fkey`).
+   - **Penjelasan ke dosen:** **LULUS**. Database mencegah masuknya barang fiktif ke dalam rincian pesanan.
+3. **Uji 1c — `DELETE users` yang masih punya pesanan (Gambar 1.1)**
+   - **Fungsi query:** Mencoba menghapus akun pembeli yang masih dirujuk oleh data di tabel `orders`.
+   - **Hasil:** **ERROR** (`SQLSTATE 23001` — `RESTRICT` pada `orders_user_id_fkey`).
+   - **Penjelasan ke dosen:** **LULUS**. Karena relasinya memakai aturan `ON DELETE RESTRICT`, database melarang penghapusan user agar riwayat transaksinya tidak kehilangan identitas pembeli.
+4. **Uji 1d — Cek Data Yatim / Orphan pada 9 Relasi dengan `LEFT JOIN` (Gambar 1.2)**
+   - **Fungsi query:** Mencocokkan setiap data anak dengan data induknya pada 9 relasi utama, lalu menghitung berapa yang induknya kosong (`IS NULL`).
+   - **Hasil:** **BERHASIL**, seluruh 9 relasi bernilai **`0` orphan**.
+   - **Penjelasan ke dosen:** **LULUS**. Seluruh data yang sudah tersimpan di database KoeTirta bersih dan tidak ada satu pun data yatim.
+
+---
