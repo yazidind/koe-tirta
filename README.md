@@ -297,3 +297,39 @@ Alur kerja:
    - **Penjelasan ke dosen:** Seluruh 8 email eksisting sudah valid, namun database belum punya `CHECK` format email di DDL sehingga kami sarankan ditambah pada rekomendasi.
 
 ---
+
+## Urutan 3 — 23083000132 – Alfredo Budi S
+
+### A. Tabel yang Dibuat & Dikelola (PIC Entitas)
+1. **`order_items`** *(5 baris)* — Menyimpan rincian produk, harga, jumlah, dan subtotal per pesanan.
+   - *Constraint:* `PK (id)`, `FK order_id → orders(id) ON DELETE CASCADE`, `FK product_id → products(id) ON DELETE RESTRICT`, `FK variant_id → product_variants(id) ON DELETE RESTRICT`, `CHECK (quantity > 0)`.
+2. **`payments`** *(3 baris)* — Menyimpan bukti transfer bank, nominal bayar, dan status verifikasi admin.
+   - *Constraint:* `PK (id)`, `FK & UNIQUE order_id → orders(id) ON DELETE CASCADE`, `FK verified_by → users(id) ON DELETE SET NULL`, `CHECK (status IN ('pending','verified','rejected'))`.
+
+### B. Bagian Pengujian: Skenario 3 — Trigger & Cascade
+*Tujuan: Mengecek apakah database punya reaksi otomatis (trigger) saat data berubah, serta membuktikan perilaku `ON DELETE CASCADE` dan `ON DELETE RESTRICT`.*
+
+1. **Uji 3a — Perbandingan `orders.total_amount`, `SUM(order_items.subtotal)`, dan `payments.transfer_amount` (Gambar 3.1)**
+   - **Fungsi query:** Mengecek apakah total pada 4 pesanan eksisting sudah cocok dengan jumlah subtotal item dan nominal transfer.
+   - **Hasil:** **BERHASIL** — ke-4 order (`70.000`, `50.000`, `75.000`, `27.000`) sinkron dengan subtotal item (3 order sudah punya catatan pembayaran; order ke-3 `pending_payment` belum bayar).
+   - **Penjelasan ke dosen:** Data eksisting sinkron karena dihitung oleh lapisan aplikasi/seeding. Untuk membuktikan apakah database punya *trigger* otomatis, kita lanjut ke Uji 3b.
+2. **Uji 3b — Uji Trigger Hitung Total (`BEGIN` → `INSERT order_items` Rp22.000 → `SELECT` → `ROLLBACK`) (Gambar 3.1)**
+   - **Fungsi query:** Menambahkan 1 item baru Rp22.000 pada order `id = 1` secara sementara, lalu mengecek apakah `orders.total_amount` otomatis naik dari `70.000` menjadi `92.000`.
+   - **Hasil:** Query berjalan, tetapi `total_sesudah` tetap **`70.000,00`** (**GAGAL untuk trigger**).
+   - **Penjelasan ke dosen:** Membuktikan belum ada *trigger* pada tabel `order_items` yang otomatis memperbarui `orders.total_amount`.
+3. **Uji 3c — Uji Trigger Audit Peran (`BEGIN` → `UPDATE users.role_id` → `SELECT count(*) role_change_logs` → `ROLLBACK`) (Gambar 3.1)**
+   - **Fungsi query:** Mengubah peran user `id = 1` secara sementara, lalu mengecek apakah tabel `role_change_logs` otomatis bertambah dari `5` menjadi `6`.
+   - **Hasil:** Query berjalan, tetapi jumlah log tetap **`5`** (**GAGAL untuk trigger**).
+   - **Penjelasan ke dosen:** Membuktikan pencatatan log peran belum otomatis di level database (terkonfirmasi `0 trigger` pada `pg_trigger`).
+4. **Uji 3d-1 — Uji `ON DELETE CASCADE` (`BEGIN` → `DELETE orders id = 1` → cek `order_items` & `payments` → `ROLLBACK`) (Gambar 3.2)**
+   - **Fungsi query:** Menghapus order `id = 1` di dalam transaksi aman untuk melihat apakah anak-anaknya di `order_items` dan `payments` ikut terhapus otomatis.
+   - **Hasil:** **BERHASIL** — jumlah `items_sesudah` dan `payments_sesudah` langsung turun menjadi **`0`**, lalu pulih kembali seperti semula setelah `ROLLBACK`.
+   - **Penjelasan ke dosen:** Aturan **`ON DELETE CASCADE` LULUS** — jika pesanan dihapus, detail item dan pembayarannya langsung bersih otomatis tanpa meninggalkan data yatim.
+5. **Uji 3d-2 — Uji `ON DELETE RESTRICT` (`DELETE FROM categories ...`) (Gambar 3.2)**
+   - **Fungsi query:** Mencoba menghapus kategori kopi yang masih memiliki produk di tabel `products`.
+   - **Hasil:** **ERROR** (`SQLSTATE 23001` — `RESTRICT` pada `products_category_id_fkey`).
+   - **Penjelasan ke dosen:** **LULUS** — kategori sengaja diproteksi dengan `RESTRICT` agar admin tidak tidak sengaja menghapus banyak produk sekaligus.
+6. **Kesimpulan Skenario 3 (Kenapa Statusnya GAGAL?):**
+   - Walaupun **`ON DELETE CASCADE` dan `RESTRICT` sudah berjalan dengan baik**, mekanisme **trigger otomatis** (`orders.total_amount` & `role_change_logs`) belum tersedia di level database, sehingga Skenario 3 dilaporkan jujur sebagai **GAGAL — Perlu perbaikan**.
+
+---
