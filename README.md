@@ -333,3 +333,139 @@ Alur kerja:
    - Walaupun **`ON DELETE CASCADE` dan `RESTRICT` sudah berjalan dengan baik**, mekanisme **trigger otomatis** (`orders.total_amount` & `role_change_logs`) belum tersedia di level database, sehingga Skenario 3 dilaporkan jujur sebagai **GAGAL — Perlu perbaikan**.
 
 ---
+
+## Urutan 4 — 23083000094 – Yazid Indra Sangun (PJM / Ketua Penguji)
+
+### A. Tabel yang Dibuat & Dikelola (PIC Entitas)
+1. **`product_variants`** *(19 baris)* — Menyimpan varian produk (ukuran, suhu, tingkat gula, SKU, harga, stok).
+   - *Constraint:* `PK (id)`, `FK product_id → products(id) ON DELETE CASCADE`, `UNIQUE (sku)`, `CHECK (stock >= 0)`, `NOT NULL (name, price, stock, is_active)`.
+2. **`orders`** *(4 baris)* — Menyimpan header transaksi pesanan pelanggan.
+   - *Constraint:* `PK (id)`, `FK user_id → users(id) ON DELETE RESTRICT`, `UNIQUE (order_number)`, `CHECK (status IN (6 nilai))`, `NOT NULL (order_number, customer_name, customer_phone, total_amount, status)`.
+
+### B. Bagian Pengujian: Skenario 4 — Transaksi & Rollback
+*Tujuan: Membuktikan sifat **Atomicity (All-or-Nothing)** — jika checkout gagal di tengah jalan, semua perubahan sebelumnya (pesanan baru, item baru, dan pengurangan stok) dibatalkan total.*
+
+1. **Uji 4a — Cek Kondisi Awal (`SELECT 'sebelum transaksi' ...`) (Gambar 4.1)**
+   - **Fungsi query:** Mencatat angka awal sebelum transaksi: `orders = 4`, `order_items = 5`, `stok varian 1 (KT-AREN-IR-NS) = 35`.
+   - **Hasil:** **BERHASIL** (`4 / 5 / 35`).
+2. **Uji 4b — Mulai Transaksi (`BEGIN;` → `INSERT orders` → `INSERT order_items` → `UPDATE stock - 1` → `SELECT`) (Gambar 4.1)**
+   - **Fungsi query:** Mensimulasikan checkout 1 kopi di dalam transaksi (`BEGIN`). `currval(pg_get_serial_sequence('orders','id'))` mengambil ID order yang baru terbentuk.
+   - **Hasil:** **BERHASIL sementara** (`5 / 6 / 34` — stok turun dari 35 ke 34, belum permanen karena belum di-`COMMIT`).
+3. **Uji 4c — Langkah Gagal (`INSERT order_items` dengan `variant_id = 9999`) (Gambar 4.2)**
+   - **Fungsi query:** Mensimulasikan kegagalan di tengah proses checkout karena item kedua memakai varian fiktif `9999`.
+   - **Hasil:** **ERROR** (`SQLSTATE 23503` — `order_items_variant_id_fkey`).
+   - **Penjelasan ke dosen:** Error ini memicu pembatalan transaksi karena langkah kedua gagal.
+4. **Uji 4d — Pembatalan & Verifikasi (`ROLLBACK;` → `SELECT 'setelah ROLLBACK' ...`) (Gambar 4.2)**
+   - **Fungsi query:** Menjalankan `ROLLBACK` lalu mengecek ulang jumlah pesanan, item, dan stok varian 1.
+   - **Hasil:** **BERHASIL** — semua angka kembali utuh ke **`4 / 5 / 35`**.
+   - **Penjelasan ke dosen:** **LULUS**. Stok yang tadi sempat berkurang jadi `34` otomatis kembali ke `35` dan pesanan gagal tidak tersimpan setengah jadi.
+
+### C. Tugas Penutup: Kesimpulan & 5 Rekomendasi Perbaikan
+1. **Kesimpulan:** Basis data live KoeTirta lulus pada integritas dasar (**3 Lulus**: FK & 0 orphan, UNIQUE/NOT NULL/CHECK, Transaksi & Rollback) dan gagal pada otomatisasi trigger (**1 Gagal**: Skenario 3).
+2. **5 Rekomendasi Perbaikan:**
+   1. Buat trigger `AFTER INSERT/UPDATE/DELETE` pada `order_items` agar `orders.total_amount` selalu sinkron dengan `SUM(order_items.subtotal)`.
+   2. Buat trigger `AFTER UPDATE OF role_id` pada `users` agar perubahan peran otomatis tercatat ke `role_change_logs`.
+   3. Tambahkan `CHECK` format email pada `users` dan `CHECK (old_role_id <> new_role_id)` pada `role_change_logs`.
+   4. Tambahkan `CHECK (price >= 0)` pada `product_variants` & `order_items`, `CHECK (total_amount >= 0)` pada `orders`, dan `CHECK (transfer_amount >= 0)` pada `payments`.
+   5. Selalu jalankan sinkronisasi sequence (`setval`) setelah impor data dengan ID eksplisit.
+
+---
+
+## Panduan Push GitHub (Agar Kontribusi 4 Anggota Terlihat Jelas)
+
+Agar di tab **Commits** dan **Contributors** GitHub terlihat setiap anggota melakukan commit & push sesuai tugasnya (tanpa bentrok / *merge conflict*), file pengujian sudah dipecah menjadi **4 file SQL terpisah di folder `sql/`**.
+
+### 1. Pembagian File & Branch per Anggota
+
+| Urutan Push | Anggota (NIM — Nama) | Branch | File yang Di-Push | Pesan Commit yang Disarankan |
+| :---: | :--- | :--- | :--- | :--- |
+| **0 (Init)** | **Yazid Indra Sangun** *(Ketua / PJM)* | `main` | `README.md` | `docs: initial setup repo & panduan tugas 6` |
+| **1** | **Muhammad Arya S** (`23083000006`) | `test/skenario1-fk-arya` | `sql/01_arya_skenario1_fk.sql` | `test(skenario-1): tambah query uji foreign key & cek orphan oleh Arya` |
+| **2** | **Daeven Natan Revo SM** (`23083000015`) | `test/skenario2-unique-daeven` | `sql/02_daeven_skenario2_unique_check.sql` | `test(skenario-2): tambah query uji unique, not null & check oleh Daeven` |
+| **3** | **Alfredo Budi S** (`23083000132`) | `test/skenario3-trigger-alfredo` | `sql/03_alfredo_skenario3_trigger_cascade.sql` | `test(skenario-3): tambah query uji trigger & cascade oleh Alfredo` |
+| **4** | **Yazid Indra Sangun** (`23083000094`) | `test/skenario4-rollback-yazid` | `sql/04_yazid_skenario4_transaction_rollback.sql` + `Laporan_Tugas6_KoeTirta.docx` | `test(skenario-4): tambah query uji transaksi rollback & laporan final tugas 6` |
+
+### 2. Persiapan Wajib di GitHub (Oleh Ketua / Yazid)
+1. Buat repository baru di GitHub (misal `koetirta-db-testing`).
+2. Tambahkan ke-3 anggota lainnya sebagai **Collaborator**: masuk ke **Settings → Collaborators → Add people** (masukkan username GitHub Arya, Daeven, dan Alfredo, lalu mereka klik **Accept Invitation**).
+3. Push file awal (`README.md`) ke branch `main`:
+   ```bash
+   git init
+   git branch -M main
+   git add README.md
+   git commit -m "docs: initial setup repo & panduan tugas 6"
+   git remote add origin https://github.com/<username>/<nama-repo>.git
+   git push -u origin main
+   ```
+
+### 3. Langkah Push Tiap Anggota (Dari Laptop & Akun GitHub Masing-Masing)
+
+> **PENTING:** Sebelum commit, pastikan `user.name` dan `user.email` di Git laptop masing-masing **sama dengan email akun GitHub-nya**, supaya foto profil & nama muncul di grafik **Contributors** GitHub!
+> ```bash
+> git config --global user.name "Nama GitHub Anda"
+> git config --global user.email "email-github-anda@gmail.com"
+> ```
+
+#### Anggota 1 — Muhammad Arya S (`23083000006`)
+```bash
+git clone https://github.com/<username>/<nama-repo>.git
+cd <nama-repo>
+git checkout -b test/skenario1-fk-arya
+# Salin file sql/01_arya_skenario1_fk.sql ke dalam folder repo
+git add sql/01_arya_skenario1_fk.sql
+git commit -m "test(skenario-1): tambah query uji foreign key & cek orphan oleh Arya"
+git push -u origin test/skenario1-fk-arya
+```
+Lalu buka GitHub → klik **Compare & pull request** → **Create pull request** → **Merge pull request**.
+
+#### Anggota 2 — Daeven Natan Revo SM (`23083000015`)
+```bash
+git clone https://github.com/<username>/<nama-repo>.git
+cd <nama-repo>
+git checkout -b test/skenario2-unique-daeven
+# Salin file sql/02_daeven_skenario2_unique_check.sql ke dalam folder repo
+git add sql/02_daeven_skenario2_unique_check.sql
+git commit -m "test(skenario-2): tambah query uji unique, not null & check oleh Daeven"
+git push -u origin test/skenario2-unique-daeven
+```
+Lalu buka GitHub → buat **Pull Request** → **Merge pull request**.
+
+#### Anggota 3 — Alfredo Budi S (`23083000132`)
+```bash
+git clone https://github.com/<username>/<nama-repo>.git
+cd <nama-repo>
+git checkout -b test/skenario3-trigger-alfredo
+# Salin file sql/03_alfredo_skenario3_trigger_cascade.sql ke dalam folder repo
+git add sql/03_alfredo_skenario3_trigger_cascade.sql
+git commit -m "test(skenario-3): tambah query uji trigger & cascade oleh Alfredo"
+git push -u origin test/skenario3-trigger-alfredo
+```
+Lalu buka GitHub → buat **Pull Request** → **Merge pull request**.
+
+#### Anggota 4 — Yazid Indra Sangun (`23083000094` — PJM / Ketua)
+```bash
+git checkout main
+git pull origin main
+git checkout -b test/skenario4-rollback-yazid
+# Pastikan sql/04_yazid_skenario4_transaction_rollback.sql & Laporan_Tugas6_KoeTirta.docx sudah di folder repo
+git add sql/04_yazid_skenario4_transaction_rollback.sql Laporan_Tugas6_KoeTirta.docx
+git commit -m "test(skenario-4): tambah query uji transaksi rollback & laporan final tugas 6"
+git push -u origin test/skenario4-rollback-yazid
+```
+Lalu buka GitHub → buat **Pull Request** → **Merge pull request**.
+
+> **Catatan:** Jika ingin cara yang lebih cepat tanpa branch, setiap anggota cukup `git pull origin main` → masukkan file SQL bagiannya → `git add` → `git commit` → `git push origin main` secara bergantian. Namun memakai **branch + Pull Request** seperti di atas jauh lebih bagus di mata dosen karena riwayat kolaborasi & merge terlihat sangat profesional!
+
+---
+
+## Lampiran: Daftar File di Folder Proyek
+
+| Nama File | Keterangan | PIC Push GitHub |
+| :--- | :--- | :--- |
+| `README.md` | Panduan pembagian tugas 4 anggota, penjelasan query, dan alur GitHub. | Yazid (Init) |
+| `sql/01_arya_skenario1_fk.sql` | Skrip SQL pengujian Skenario 1 (Foreign Key & Orphan). | Muhammad Arya S |
+| `sql/02_daeven_skenario2_unique_check.sql` | Skrip SQL pengujian Skenario 2 (UNIQUE, NOT NULL & CHECK). | Daeven Natan Revo SM |
+| `sql/03_alfredo_skenario3_trigger_cascade.sql` | Skrip SQL pengujian Skenario 3 (Trigger & Cascade). | Alfredo Budi S |
+| `sql/04_yazid_skenario4_transaction_rollback.sql` | Skrip SQL pengujian Skenario 4 (Transaksi & Rollback). | Yazid Indra Sangun |
+| `Laporan_Tugas6_KoeTirta.docx` | File laporan utama (sudah berisi seluruh query, hasil, dan 22 screenshot). | Yazid Indra Sangun |
+| `testing_lkpm6_koetirta.sql` | Skrip gabungan seluruh skenario (cadangan/referensi lokal). | *(Opsional)* |
