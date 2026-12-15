@@ -9,76 +9,33 @@ import {
   Clock,
   ShieldCheck,
 } from 'lucide-react';
-import { query } from '@/backend/lib/db';
+import {
+  getAllCategories,
+  getAllProducts,
+} from '@/backend/services/catalog.service';
 import { formatCurrency } from '@/frontend/lib/format';
+import { Category, Product } from '@/shared/types/product';
 
-interface FeaturedCategory {
-  id: number;
-  name: string;
-  slug: string;
-}
-
-interface FeaturedProduct {
-  id: number;
-  name: string;
-  slug: string;
-  description: string | null;
-  base_price: string | number;
-  image_url: string | null;
-  category_name: string;
-  min_price: string | number;
-  total_stock: string | number;
-  variant_count: string | number;
-}
-
-// TODO: Ganti dengan getAllCategories/getAllProducts dari '@/backend/services/catalog.service'
-// dan komponen ProductCard dari '@/frontend/components/catalog/ProductCard' setelah modul katalog digabung.
 async function getFeaturedCatalog(): Promise<{
-  categories: FeaturedCategory[];
-  products: FeaturedProduct[];
+  categories: Category[];
+  products: Product[];
 }> {
   try {
-    const [categoriesRes, productsRes] = await Promise.all([
-      query<FeaturedCategory>(
-        `SELECT id, name, slug
-         FROM categories
-         WHERE is_active = TRUE
-         ORDER BY id ASC`
-      ),
-      query<FeaturedProduct>(
-        `SELECT
-           p.id,
-           p.name,
-           p.slug,
-           p.description,
-           p.base_price,
-           p.image_url,
-           c.name AS category_name,
-           COALESCE(MIN(pv.price), p.base_price) AS min_price,
-           COALESCE(SUM(pv.stock), 0) AS total_stock,
-           COUNT(pv.id) AS variant_count
-         FROM products p
-         JOIN categories c ON c.id = p.category_id
-         LEFT JOIN product_variants pv
-           ON pv.product_id = p.id AND pv.is_active = TRUE
-         WHERE p.is_available = TRUE
-         GROUP BY p.id, c.name
-         ORDER BY p.id ASC`
-      ),
+    const [categories, products] = await Promise.all([
+      getAllCategories(true),
+      getAllProducts({ onlyAvailable: true }),
     ]);
 
-    return {
-      categories: categoriesRes.rows,
-      products: productsRes.rows,
-    };
+    return { categories, products };
   } catch (err) {
     console.error('Gagal memuat katalog unggulan beranda:', err);
     return { categories: [], products: [] };
   }
 }
 
-function FeaturedProductCard({ product }: { product: FeaturedProduct }) {
-  const price = Number(product.min_price || product.base_price || 0);
+// TODO: Ganti dengan komponen ProductCard dari '@/frontend/components/catalog/ProductCard' setelah modul katalog publik digabung.
+function FeaturedProductCard({ product }: { product: Product }) {
+  const price = Number(product.base_price || 0);
   const stock = Number(product.total_stock || 0);
   const variantCount = Number(product.variant_count || 0);
 
@@ -99,9 +56,11 @@ function FeaturedProductCard({ product }: { product: FeaturedProduct }) {
             <Coffee className="w-10 h-10" />
           </div>
         )}
-        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-stone-950/80 backdrop-blur-xs text-[11px] font-semibold text-amber-300">
-          {product.category_name}
-        </span>
+        {product.category_name && (
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-stone-950/80 backdrop-blur-xs text-[11px] font-semibold text-amber-300">
+            {product.category_name}
+          </span>
+        )}
       </div>
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-4">
