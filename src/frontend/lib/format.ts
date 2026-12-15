@@ -46,3 +46,7 @@ export function formatCurrency(amount: number | string): string {
     maximumFractionDigits: 0,
   }).format(num);
 }
+
+export function formatRupiah(amount: number | string): string {
+  return formatCurrency(amount);
+}
