@@ -1,3 +1,27 @@
+export interface BankAccount {
+  bank: string;
+  accountNumber: string;
+  accountHolder: string;
+}
+
+export const BANK_ACCOUNTS: BankAccount[] = [
+  {
+    bank: 'BCA',
+    accountNumber: '8720-1928-31',
+    accountHolder: 'KoeTirta Coffee Roastery',
+  },
+  {
+    bank: 'Mandiri',
+    accountNumber: '1400-0293-8192-0',
+    accountHolder: 'KoeTirta Coffee Roastery',
+  },
+  {
+    bank: 'BRI',
+    accountNumber: '0341-0100-4829-301',
+    accountHolder: 'KoeTirta Coffee Roastery',
+  },
+];
+
 export function formatDate(dateInput?: string | Date | null): string {
   if (!dateInput) return '-';
   const date = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
