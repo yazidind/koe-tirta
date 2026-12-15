@@ -13,7 +13,7 @@ import {
   getAllCategories,
   getAllProducts,
 } from '@/backend/services/catalog.service';
-import { formatCurrency } from '@/frontend/lib/format';
+import { ProductCard } from '@/frontend/components/catalog/ProductCard';
 import { Category, Product } from '@/shared/types/product';
 
 async function getFeaturedCatalog(): Promise<{
@@ -31,70 +31,6 @@ async function getFeaturedCatalog(): Promise<{
     console.error('Gagal memuat katalog unggulan beranda:', err);
     return { categories: [], products: [] };
   }
-}
-
-// TODO: Ganti dengan komponen ProductCard dari '@/frontend/components/catalog/ProductCard' setelah modul katalog publik digabung.
-function FeaturedProductCard({ product }: { product: Product }) {
-  const price = Number(product.base_price || 0);
-  const stock = Number(product.total_stock || 0);
-  const variantCount = Number(product.variant_count || 0);
-
-  return (
-    <Link
-      href={`/produk/${product.slug}`}
-      className="group hover-card-lift bg-white rounded-3xl border border-stone-200 hover:border-amber-400 overflow-hidden flex flex-col shadow-2xs"
-    >
-      <div className="relative h-48 bg-stone-100 overflow-hidden">
-        {product.image_url ? (
-          <img
-            src={product.image_url}
-            alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-stone-400">
-            <Coffee className="w-10 h-10" />
-          </div>
-        )}
-        {product.category_name && (
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-stone-950/80 backdrop-blur-xs text-[11px] font-semibold text-amber-300">
-            {product.category_name}
-          </span>
-        )}
-      </div>
-
-      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-        <div className="space-y-1.5">
-          <h3 className="font-bold text-base text-stone-900 group-hover:text-amber-800 transition-colors line-clamp-2">
-            {product.name}
-          </h3>
-          {product.description && (
-            <p className="text-xs text-stone-600 leading-relaxed line-clamp-2">
-              {product.description}
-            </p>
-          )}
-        </div>
-
-        <div className="pt-3 border-t border-stone-100 flex items-end justify-between gap-2">
-          <div>
-            <span className="block text-[11px] text-stone-400">Mulai dari</span>
-            <span className="text-base font-extrabold text-amber-800">
-              {formatCurrency(price)}
-            </span>
-          </div>
-          <span
-            className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${
-              stock > 0
-                ? 'bg-emerald-50 text-emerald-700'
-                : 'bg-stone-100 text-stone-500'
-            }`}
-          >
-            {variantCount > 0 ? `${variantCount} Varian` : 'Tersedia'}
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
 }
 
 async function FeaturedCatalogSection() {
@@ -140,7 +76,7 @@ async function FeaturedCatalogSection() {
       {featured.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featured.map((product) => (
-            <FeaturedProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       ) : (
