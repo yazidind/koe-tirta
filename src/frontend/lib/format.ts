@@ -57,42 +57,56 @@ export function formatRupiah(amount: number | string): string {
 export function getOrderStatusLabel(status: OrderStatus): {
   label: string;
   color: string;
+  description: string;
 } {
   switch (status) {
     case 'pending_payment':
       return {
         label: 'Menunggu Pembayaran',
         color: 'bg-amber-100 text-amber-800 border-amber-200',
+        description:
+          'Silakan lakukan transfer bank sesuai total tagihan dan unggah bukti pembayaran agar pesanan dapat segera diproses.',
       };
     case 'waiting_verification':
       return {
         label: 'Menunggu Verifikasi',
         color: 'bg-sky-100 text-sky-800 border-sky-200',
+        description:
+          'Bukti pembayaran Anda telah diterima dan sedang diverifikasi oleh kasir/admin KoeTirta.',
       };
     case 'processing':
       return {
         label: 'Sedang Diproses',
         color: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        description:
+          'Pembayaran terverifikasi! Pesanan kopi Anda sedang disiapkan dan dikemas oleh tim roastery kami.',
       };
     case 'ready_for_pickup':
       return {
         label: 'Siap Diambil',
         color: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        description:
+          'Pesanan Anda sudah siap! Silakan datang ke Pickup Bar KoeTirta untuk mengambil pesanan Anda.',
       };
     case 'completed':
       return {
         label: 'Selesai',
         color: 'bg-stone-100 text-stone-700 border-stone-200',
+        description:
+          'Pesanan telah selesai diambil. Terima kasih telah berbelanja di KoeTirta Roastery!',
       };
     case 'cancelled':
       return {
         label: 'Dibatalkan',
         color: 'bg-red-100 text-red-700 border-red-200',
+        description:
+          'Pesanan ini telah dibatalkan dan stok varian produk telah dikembalikan.',
       };
     default:
       return {
         label: status,
         color: 'bg-stone-100 text-stone-700 border-stone-200',
+        description: 'Status pesanan sedang diperbarui.',
       };
   }
 }
