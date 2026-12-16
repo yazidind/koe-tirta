@@ -16,12 +16,12 @@ import {
 } from 'lucide-react';
 import { SessionUser } from '@/shared/types/user';
 import { RoleBadge } from '@/frontend/components/ui/StatusBadge';
+import { useCart } from '@/frontend/components/ui/CartContext';
 
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  // TODO: Hubungkan dengan useCart() setelah CartContext ditambahkan pada modul checkout
-  const totalItems = 0;
+  const { totalItems } = useCart();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loadingUser, setLoadingUser] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
