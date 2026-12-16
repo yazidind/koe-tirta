@@ -176,7 +176,7 @@ export default function CheckoutPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
-              href="/admin/pesanan"
+              href="/admin"
               className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition"
             >
               Buka Panel Admin

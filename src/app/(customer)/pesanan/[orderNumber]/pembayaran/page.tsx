@@ -63,7 +63,7 @@ async function PaymentPageContent({
             dan Superadmin tidak dapat mengunggah bukti pembayaran pelanggan.
           </p>
           <Link
-            href="/admin/pesanan"
+            href="/admin"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition"
           >
             <span>Buka Panel Admin</span>
