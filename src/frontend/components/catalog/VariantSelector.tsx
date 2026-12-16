@@ -18,10 +18,12 @@ import {
 } from 'lucide-react';
 import { CartItem, Product, ProductVariant } from '@/shared/types/product';
 import { SessionUser } from '@/shared/types/user';
+import { useCart } from '@/frontend/components/ui/CartContext';
 import { formatRupiah } from '@/frontend/lib/format';
 
 export function VariantSelector({ product }: { product: Product }) {
   const router = useRouter();
+  const { addToCart } = useCart();
   const variants = product.variants || [];
 
   const firstAvailable =
@@ -33,7 +35,6 @@ export function VariantSelector({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState<number>(1);
   const [notes, setNotes] = useState<string>('');
   const [addedFeedback, setAddedFeedback] = useState<boolean>(false);
-  const [cartNotice, setCartNotice] = useState<string | null>(null);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loadingUser, setLoadingUser] = useState<boolean>(true);
 
@@ -78,7 +79,6 @@ export function VariantSelector({ product }: { product: Product }) {
   const handleSelectVariant = (v: ProductVariant) => {
     setSelectedVariant(v);
     setQuantity(1);
-    setCartNotice(null);
   };
 
   const handleAddToCart = (redirectToCheckout = false) => {
@@ -88,7 +88,6 @@ export function VariantSelector({ product }: { product: Product }) {
     }
     if (!selectedVariant || !canOrder || isStaff) return;
 
-    // TODO: Hubungkan dengan useCart() setelah CartContext ditambahkan pada modul checkout
     const item: CartItem = {
       product_id: product.id,
       variant_id: selectedVariant.id,
@@ -105,32 +104,11 @@ export function VariantSelector({ product }: { product: Product }) {
       notes: notes.trim() || undefined,
     };
 
-    try {
-      const storageKey = 'koetirta_cart';
-      const existingRaw = window.localStorage.getItem(storageKey);
-      const existing: CartItem[] = existingRaw ? JSON.parse(existingRaw) : [];
-      const idx = existing.findIndex(
-        (c) => c.variant_id === item.variant_id && (c.notes || '') === (item.notes || '')
-      );
-      if (idx >= 0) {
-        existing[idx].quantity = Math.min(
-          item.max_stock,
-          existing[idx].quantity + item.quantity
-        );
-      } else {
-        existing.push(item);
-      }
-      window.localStorage.setItem(storageKey, JSON.stringify(existing));
-    } catch {
-      // ignore storage errors
-    }
+    addToCart(item);
 
     if (redirectToCheckout) {
-      setCartNotice(
-        `Varian "${selectedVariant.name}" (${quantity} pack) disimpan. Halaman checkout akan tersedia setelah modul checkout digabung.`
-      );
+      router.push('/checkout');
     } else {
-      setCartNotice(null);
       setAddedFeedback(true);
       setTimeout(() => setAddedFeedback(false), 2200);
     }
@@ -317,12 +295,6 @@ export function VariantSelector({ product }: { product: Product }) {
               />
             </div>
           </div>
-
-          {cartNotice && (
-            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
-              {cartNotice}
-            </div>
-          )}
 
           {/* Tombol Aksi Pelanggan */}
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
