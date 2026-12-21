@@ -43,3 +43,6 @@ next-env.d.ts
 
 # berkas akun uji serah-terima (dikumpulkan terpisah, tidak masuk repo)
 docs/AkunUji_*.txt
+
+# netlify
+.netlify

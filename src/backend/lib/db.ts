@@ -7,10 +7,7 @@ import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 import fs from 'fs';
 import path from 'path';
 
-const DEFAULT_NEON_URL =
-  'postgresql://neondb_owner:npg_TLBMHebjnv62@ep-odd-truth-aoswm1ul-pooler.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require';
-
-const connectionString = process.env.DATABASE_URL || DEFAULT_NEON_URL;
+const connectionString = process.env.DATABASE_URL || '';
 
 declare global {
   var _pgPool: Pool | undefined;
