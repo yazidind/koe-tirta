@@ -11,7 +11,7 @@ import { query } from '@/backend/lib/db';
 
 export const SESSION_COOKIE_NAME = 'koetirta_session';
 export const SESSION_TIMEOUT_SECONDS = 60 * 60 * 2; // 2 jam session timeout
-const SECRET = process.env.AUTH_SECRET || 'koetirta-super-secret-session-key-2026';
+const SECRET = process.env.AUTH_SECRET || '';
 
 export async function hashPassword(plainPassword: string): Promise<string> {
   return bcrypt.hash(plainPassword, 10);
