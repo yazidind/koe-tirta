@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan halaman beranda KoeTirta yang menampilkan hero section, produk unggulan dari database PostgreSQL, kategori kopi, dan alur pemesanan."
+ */
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import {

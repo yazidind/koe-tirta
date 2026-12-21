@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan definisi tipe TypeScript Category, Product, dan ProductVariant sesuai skema database Tugas 6."
+ */
+
 export interface Category {
   id: number;
   name: string;

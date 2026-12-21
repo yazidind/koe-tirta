@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan halaman admin daftar produk dan form tambah produk kopi (A3) terhubung ke /api/products dengan validasi form sederhana dan tombol hapus produk."
+ */
+
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {

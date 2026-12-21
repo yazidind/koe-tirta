@@ -1,3 +1,8 @@
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan komponen OrderStatusStepper.tsx untuk memvisualisasikan progres tahapan status pesanan kopi dari menunggu pembayaran hingga selesai diambil."
+ */
+
 import React from 'react';
 import {
   CreditCard,

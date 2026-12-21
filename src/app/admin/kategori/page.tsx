@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan halaman admin CRUD kategori (A2) untuk menampilkan daftar kategori, form tambah dan ubah kategori dengan validasi sisi tampilan, serta tombol hapus kategori."
+ */
+
 import React, { useEffect, useState } from 'react';
 import {
   FolderPlus,

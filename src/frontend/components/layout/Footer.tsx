@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan komponen Footer.tsx KoeTirta berisi informasi lokasi pengambilan, jam operasional, rekening transfer, dan tautan cepat."
+ */
+
 import React from 'react';
 import Link from 'next/link';
 import { Coffee, MapPin, Clock, Phone, CreditCard } from 'lucide-react';

@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan REST API GET, PUT/PATCH, dan DELETE /api/products/[id] untuk operasi detail, ubah, dan hapus data produk kopi pada PostgreSQL."
+ */
+
 import { NextRequest } from 'next/server';
 import { apiError, apiSuccess } from '@/backend/lib/api-response';
 import { getSessionUser } from '@/backend/lib/auth';

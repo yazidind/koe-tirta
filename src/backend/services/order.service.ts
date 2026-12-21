@@ -1,3 +1,8 @@
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan service layer order.service.ts untuk transaksi checkout pengurangan stok, query daftar/detail pesanan, pembaruan status pesanan, pembatalan dengan pengembalian stok, dan ringkasan admin."
+ */
+
 import { query, withTransaction } from '@/backend/lib/db';
 import { generateOrderNumber } from '@/backend/lib/helpers';
 import {

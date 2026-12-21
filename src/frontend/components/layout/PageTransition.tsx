@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan komponen wrapper PageTransition.tsx untuk transisi halus saat berpindah halaman di Next.js App Router."
+ */
+
 import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 

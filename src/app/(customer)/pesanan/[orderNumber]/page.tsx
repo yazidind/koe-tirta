@@ -1,3 +1,8 @@
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan halaman detail pesanan pelanggan (U7) berisi stepper status pesanan, rincian item varian, jadwal pengambilan, dan fitur pembatalan pesanan sebelum dibayar."
+ */
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';

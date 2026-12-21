@@ -1,3 +1,8 @@
+/**
+ * Modul: Fondasi Bersama (Kelompok 2) (Kelompok 2)
+ * AI Prompt: "Buatkan fungsi format utilitas frontend untuk format mata uang Rupiah, tanggal lokal Indonesia, label status pesanan/pembayaran, dan info rekening bank."
+ */
+
 import { OrderStatus, PaymentStatus } from '@/shared/types/order';
 import { RoleName } from '@/shared/types/user';
 

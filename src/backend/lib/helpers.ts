@@ -1,3 +1,8 @@
+/**
+ * Modul: Fondasi Bersama (Kelompok 2) (Kelompok 2)
+ * AI Prompt: "Buatkan fungsi utilitas backend slugify untuk slug kategori/produk dan generateOrderNumber untuk nomor pesanan unik KoeTirta."
+ */
+
 export function slugify(text: string): string {
   return text
     .toString()

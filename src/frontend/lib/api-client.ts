@@ -1,3 +1,8 @@
+/**
+ * Modul: Fondasi Bersama (Kelompok 2) (Kelompok 2)
+ * AI Prompt: "Buatkan helper apiFetch di sisi klien untuk memanggil REST API backend dan menangani parsing JSON serta pesan error secara seragam."
+ */
+
 import { ApiResponse } from '@/shared/types/api';
 
 export async function apiFetch<T>(

@@ -1,3 +1,8 @@
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan REST API GET, POST, PATCH/PUT, dan DELETE /api/products/[id]/variants untuk operasi CRUD varian dan manajemen stok pada tabel product_variants PostgreSQL."
+ */
+
 import { NextRequest } from 'next/server';
 import { apiError, apiSuccess } from '@/backend/lib/api-response';
 import { getSessionUser } from '@/backend/lib/auth';

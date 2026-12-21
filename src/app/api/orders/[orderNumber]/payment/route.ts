@@ -1,3 +1,8 @@
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan REST API GET dan POST /api/orders/[orderNumber]/payment untuk mengambil status pembayaran pesanan dan menyimpan bukti transfer ke tabel payments PostgreSQL."
+ */
+
 import { NextRequest } from 'next/server';
 import { apiError, apiSuccess } from '@/backend/lib/api-response';
 import { getSessionUser } from '@/backend/lib/auth';

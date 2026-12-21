@@ -1,3 +1,8 @@
+/**
+ * Modul: Fondasi Bersama (Kelompok 2) (Kelompok 2)
+ * AI Prompt: "Buatkan komponen StatusBadge.tsx untuk menampilkan label warna status pesanan, status pembayaran, dan role pengguna secara konsisten."
+ */
+
 import React from 'react';
 import {
   getOrderStatusLabel,

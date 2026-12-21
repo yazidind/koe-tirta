@@ -1,3 +1,8 @@
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan REST API GET, PATCH, dan DELETE /api/orders/[orderNumber] untuk melihat detail pesanan, mengubah status pesanan (admin), dan membatalkan pesanan (pelanggan)."
+ */
+
 import { NextRequest } from 'next/server';
 import { apiError, apiSuccess } from '@/backend/lib/api-response';
 import { getSessionUser } from '@/backend/lib/auth';

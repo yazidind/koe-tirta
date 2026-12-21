@@ -1,3 +1,8 @@
+/**
+ * Modul: Autentikasi & Manajemen Role (Muhammad Arya S)
+ * AI Prompt: "Buatkan definisi tipe TypeScript Role, User, SessionUser, dan RoleChangeLog sesuai skema database Tugas 6."
+ */
+
 export type RoleName = 'customer' | 'admin' | 'superadmin';
 
 export interface Role {

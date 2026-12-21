@@ -1,3 +1,8 @@
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan halaman daftar pesanan saya untuk pelanggan (U6) yang menampilkan riwayat transaksi pengguna dari tabel orders PostgreSQL beserta badge status."
+ */
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import {

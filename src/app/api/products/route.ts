@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan REST API GET dan POST /api/products untuk membaca katalog produk dengan filter pencarian/kategori serta menambahkan produk baru ke PostgreSQL."
+ */
+
 import { NextRequest } from 'next/server';
 import { apiError, apiSuccess } from '@/backend/lib/api-response';
 import { getSessionUser } from '@/backend/lib/auth';

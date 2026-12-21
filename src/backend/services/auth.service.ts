@@ -1,3 +1,8 @@
+/**
+ * Modul: Autentikasi & Manajemen Role (Muhammad Arya S)
+ * AI Prompt: "Buatkan service layer auth.service.ts untuk query PostgreSQL pada tabel roles, users, dan role_change_logs termasuk upsert user Google OAuth dan transaksi perubahan role."
+ */
+
 import { query, withTransaction } from '@/backend/lib/db';
 import { Role, RoleChangeLog, SessionUser, User } from '@/shared/types/user';
 

@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Autentikasi & Manajemen Role (Muhammad Arya S)
+ * AI Prompt: "Buatkan halaman superadmin daftar pengguna (S1) yang menampilkan seluruh user dari database, form ubah role pengguna beserta alasan perubahan, dan validasi input wajib diisi di sisi tampilan."
+ */
+
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {

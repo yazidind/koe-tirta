@@ -4,9 +4,14 @@ import path from 'path';
 
 const { Pool } = pg;
 
-const connectionString =
-  process.env.DATABASE_URL ||
-  'postgresql://neondb_owner:npg_TLBMHebjnv62@ep-odd-truth-aoswm1ul-pooler.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require';
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  console.error(
+    'Error: DATABASE_URL belum disetel. Pastikan variabel DATABASE_URL ada di file .env atau environment shell.'
+  );
+  process.exit(1);
+}
 
 const pool = new Pool({
   connectionString,

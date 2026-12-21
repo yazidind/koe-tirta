@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan halaman admin CRUD varian dan stok produk (A5) untuk menampilkan daftar varian (suhu, ukuran, gula, harga, stok), form tambah/ubah varian dengan validasi, serta hapus varian."
+ */
+
 import React, { use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {

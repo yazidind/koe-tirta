@@ -1,3 +1,8 @@
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan definisi tipe TypeScript Order, OrderItem, Payment, OrderStatus, dan PaymentStatus sesuai skema database Tugas 6."
+ */
+
 export type OrderStatus =
   | 'pending_payment'
   | 'waiting_verification'

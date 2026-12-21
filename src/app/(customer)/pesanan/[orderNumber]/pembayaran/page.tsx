@@ -1,3 +1,8 @@
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan halaman instruksi transfer bank dan unggah bukti pembayaran (U5) berdasarkan nomor pesanan dengan menampilkan total tagihan dan status verifikasi."
+ */
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';

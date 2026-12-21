@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan komponen navigasi utama Navbar.tsx responsif dengan tautan menu publik, badge keranjang belanja, status sesi login, dan menu admin/superadmin sesuai role."
+ */
+
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -161,37 +166,33 @@ export function Navbar() {
           )}
 
           {/* User Profile / Login */}
-          {!loadingUser && (
-            <>
-              {user ? (
-                <div className="hidden sm:flex items-center gap-2.5 pl-2 border-l border-stone-800">
-                  <div className="text-right">
-                    <div className="text-xs font-semibold text-white leading-tight truncate max-w-[140px]">
-                      {user.name}
-                    </div>
-                    <div className="mt-0.5">
-                      <RoleBadge role={user.role_name} />
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    title="Keluar"
-                    className="p-2 rounded-xl bg-stone-800 hover:bg-red-900/70 text-stone-300 hover:text-red-200 hover:-translate-y-0.5 transition-all"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </button>
+          {user ? (
+            <div className="hidden sm:flex items-center gap-2.5 pl-2 border-l border-stone-800">
+              <div className="text-right">
+                <div className="text-xs font-semibold text-white leading-tight truncate max-w-[140px]">
+                  {user.name}
                 </div>
-              ) : (
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-amber-600/30"
-                >
-                  <UserIcon className="w-4 h-4" />
-                  <span>Masuk</span>
-                </Link>
-              )}
-            </>
+                <div className="mt-0.5">
+                  <RoleBadge role={user.role_name} />
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="Keluar"
+                className="p-2 rounded-xl bg-stone-800 hover:bg-red-900/70 text-stone-300 hover:text-red-200 hover:-translate-y-0.5 transition-all"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-amber-600/30"
+            >
+              <UserIcon className="w-4 h-4" />
+              <span>Masuk</span>
+            </Link>
           )}
 
           {/* Mobile Hamburger */}

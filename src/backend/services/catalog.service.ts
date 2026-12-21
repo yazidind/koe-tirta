@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan service layer catalog.service.ts untuk operasi CRUD tabel categories, products, dan product_variants di PostgreSQL beserta slug otomatis."
+ */
+
 import { query } from '@/backend/lib/db';
 import { slugify } from '@/backend/lib/helpers';
 import { Category, Product, ProductVariant } from '@/shared/types/product';

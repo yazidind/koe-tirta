@@ -1,3 +1,8 @@
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan REST API GET /api/admin/summary khusus admin untuk mengembalikan statistik ringkasan pesanan, pembayaran, dan pendapatan dari PostgreSQL."
+ */
+
 import { apiError, apiSuccess } from '@/backend/lib/api-response';
 import { getSessionUser } from '@/backend/lib/auth';
 import { getAdminDashboardSummary } from '@/backend/services/order.service';

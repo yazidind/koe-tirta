@@ -1,3 +1,8 @@
+/**
+ * Modul: Autentikasi & Manajemen Role (Muhammad Arya S)
+ * AI Prompt: "Buatkan REST API GET dan PATCH /api/users khusus superadmin untuk membaca daftar pengguna serta memperbarui role pengguna sekaligus mencatat audit log ke role_change_logs."
+ */
+
 import { NextRequest } from 'next/server';
 import { apiError, apiSuccess } from '@/backend/lib/api-response';
 import { getSessionUser } from '@/backend/lib/auth';
@@ -49,6 +54,17 @@ export async function PATCH(request: NextRequest) {
     const { user_id, new_role_id, reason } = body;
     if (!user_id || !new_role_id) {
       return apiError('ID pengguna dan role baru wajib diisi.', 400);
+    }
+
+    /**
+     * Perbaikan BUG-01 (Muhammad Arya S)
+     * AI Prompt: "Cegah superadmin mengubah role akunnya sendiri pada PATCH /api/users agar tidak terjadi lockout dengan mengembalikan HTTP 422."
+     */
+    if (Number(user_id) === user.id) {
+      return apiError(
+        'Superadmin tidak dapat mengubah role akunnya sendiri untuk mencegah kehilangan akses sistem.',
+        422
+      );
     }
 
     const updated = await changeUserRole({

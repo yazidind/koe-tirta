@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan halaman admin kelola pesanan (A7) yang menampilkan daftar seluruh pesanan dari database, filter status, dan aksi perbarui status pesanan hingga selesai."
+ */
+
 import React, { useEffect, useState } from 'react';
 import {
   Clock,

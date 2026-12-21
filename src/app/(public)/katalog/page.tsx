@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan halaman katalog kopi publik (U2) yang membaca data kategori dan produk dari PostgreSQL dengan fitur pencarian kata kunci dan filter kategori."
+ */
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { Coffee, Search, SlidersHorizontal } from 'lucide-react';

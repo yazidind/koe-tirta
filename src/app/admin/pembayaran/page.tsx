@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan halaman admin verifikasi pembayaran (A6) untuk melihat daftar bukti transfer dari tabel payments, pratinjau bukti bayar, serta menyetujui atau menolak pembayaran dengan catatan."
+ */
+
 import React, { useEffect, useState } from 'react';
 import {
   CheckCircle2,

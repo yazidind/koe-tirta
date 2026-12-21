@@ -1,3 +1,8 @@
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan halaman dashboard ringkasan admin (A1) yang menampilkan metrik jumlah pesanan, pembayaran menunggu verifikasi, total pendapatan, dan tautan cepat pengelolaan."
+ */
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import {

@@ -1,3 +1,8 @@
+/**
+ * Modul: Autentikasi & Manajemen Role (Muhammad Arya S)
+ * AI Prompt: "Buatkan route handler GET /api/auth/google untuk mengarahkan pengguna ke halaman otorisasi Google OAuth 2.0 menggunakan konfigurasi environment."
+ */
+
 import { NextRequest, NextResponse } from 'next/server';
 import { getGoogleOAuthUrl, isGoogleOAuthConfigured } from '@/backend/lib/auth';
 

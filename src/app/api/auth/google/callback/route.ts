@@ -1,3 +1,8 @@
+/**
+ * Modul: Autentikasi & Manajemen Role (Muhammad Arya S)
+ * AI Prompt: "Buatkan route handler callback Google OAuth 2.0 untuk menukar kode otorisasi menjadi profil user, registrasi/login otomatis ke tabel users PostgreSQL, dan menyimpan session cookie terenkripsi."
+ */
+
 import { NextRequest, NextResponse } from 'next/server';
 import {
   encodeSession,

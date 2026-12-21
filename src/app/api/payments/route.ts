@@ -1,3 +1,8 @@
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan REST API GET dan PATCH /api/payments khusus admin untuk menampilkan daftar pembayaran masuk serta memverifikasi (setujui/tolak) pembayaran secara transaksional."
+ */
+
 import { NextRequest } from 'next/server';
 import { apiError, apiSuccess } from '@/backend/lib/api-response';
 import { getSessionUser } from '@/backend/lib/auth';
@@ -59,6 +64,20 @@ export async function PATCH(request: NextRequest) {
       (decision !== 'verified' && decision !== 'rejected')
     ) {
       return apiError('Parameter verifikasi tidak valid.', 400);
+    }
+
+    /**
+     * Perbaikan BUG-05 (Alfredo Budi Dwi S)
+     * AI Prompt: "Wajibkan pengisian alasan penolakan (admin_notes minimal 5 karakter) pada PATCH /api/payments ketika decision bernilai 'rejected' dengan respons HTTP 422."
+     */
+    if (
+      decision === 'rejected' &&
+      (typeof admin_notes !== 'string' || admin_notes.trim().length < 5)
+    ) {
+      return apiError(
+        'Alasan penolakan pembayaran wajib diisi minimal 5 karakter.',
+        422
+      );
     }
 
     const updated = await verifyPaymentByAdmin({

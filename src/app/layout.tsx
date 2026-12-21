@@ -1,3 +1,8 @@
+/**
+ * Modul: Fondasi Bersama (Kelompok 2) (Kelompok 2)
+ * AI Prompt: "Buatkan root layout Next.js App Router dengan font Geist, CartProvider, Navbar, Footer, dan metadata aplikasi KoeTirta."
+ */
+
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';

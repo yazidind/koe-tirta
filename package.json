@@ -10,7 +10,9 @@
     "db:setup": "node database/migrate.mjs"
   },
   "dependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/pg": "^8.23.1",
+    "bcryptjs": "^3.0.3",
     "lucide-react": "^1.73.0",
     "next": "16.4.3",
     "pg": "^8.23.1",

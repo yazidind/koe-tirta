@@ -1,3 +1,8 @@
+/**
+ * Modul: Fondasi Bersama (Kelompok 2) (Kelompok 2)
+ * AI Prompt: "Buatkan helper koneksi pool PostgreSQL menggunakan library pg dan fungsi withTransaction untuk menjalankan transaksi SQL secara aman."
+ */
+
 import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 import fs from 'fs';
 import path from 'path';

@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Varian, Stok & Pesanan (Yazid Indra Sangun)
+ * AI Prompt: "Buatkan komponen interaktif VariantSelector.tsx untuk memilih suhu, ukuran, dan level gula produk kopi berdasarkan stok tersedia serta menambahkannya ke keranjang."
+ */
+
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';

@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan halaman keranjang dan checkout pelanggan (U4) untuk mengatur jumlah item, memilih waktu pengambilan, mengisi catatan dengan validasi form, dan mengirim pesanan ke POST /api/orders."
+ */
+
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';

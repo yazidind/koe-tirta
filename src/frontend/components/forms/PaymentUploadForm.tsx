@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan komponen form PaymentUploadForm.tsx untuk mengisi nama pengirim, bank asal, nominal, dan unggah bukti transfer dengan validasi input di sisi klien."
+ */
+
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Upload, CheckCircle2, AlertCircle, Image as ImageIcon } from 'lucide-react';
@@ -22,25 +27,52 @@ export function PaymentUploadForm({ order }: { order: Order }) {
   const [proofImageUrl, setProofImageUrl] = useState(
     order.payment?.proof_image_url || ''
   );
+  const [uploadingFile, setUploadingFile] = useState(false);
+  const [uploadedMeta, setUploadedMeta] = useState<{
+    stored_name: string;
+    mime_type: string;
+    file_size: number;
+  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 2.5 * 1024 * 1024) {
-      setError('Ukuran gambar maksimal 2.5 MB.');
+    setError(null);
+
+    if (file.size > 2 * 1024 * 1024) {
+      setError('Ukuran gambar maksimal 2 MB.');
       return;
     }
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      if (typeof reader.result === 'string') {
-        setProofImageUrl(reader.result);
-        setError(null);
+
+    setUploadingFile(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('category', 'payment_proof');
+
+      const res = await fetch('/api/uploads', {
+        method: 'POST',
+        body: formData,
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        setError(json.error || 'Gagal mengunggah berkas ke server.');
+        return;
       }
-    };
-    reader.readAsDataURL(file);
+      setProofImageUrl(json.data.file_path);
+      setUploadedMeta({
+        stored_name: json.data.stored_name,
+        mime_type: json.data.mime_type,
+        file_size: json.data.file_size,
+      });
+    } catch {
+      setError('Terjadi kesalahan jaringan saat mengunggah berkas.');
+    } finally {
+      setUploadingFile(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

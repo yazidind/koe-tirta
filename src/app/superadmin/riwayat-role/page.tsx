@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Autentikasi & Manajemen Role (Muhammad Arya S)
+ * AI Prompt: "Buatkan halaman superadmin riwayat perubahan role (S2) yang mengambil audit log dari GET /api/role-logs dan menampilkannya dalam tabel terstruktur."
+ */
+
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, History, ShieldCheck } from 'lucide-react';

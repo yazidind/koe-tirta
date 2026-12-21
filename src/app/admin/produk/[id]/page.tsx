@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan halaman admin edit produk kopi berdasarkan ID (A4) untuk memperbarui nama, kategori, deskripsi, harga dasar, gambar, dan status ketersediaan produk."
+ */
+
 import React, { use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';

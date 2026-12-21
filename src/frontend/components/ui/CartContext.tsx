@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan React Context CartContext.tsx untuk menyimpan, menambah, mengubah jumlah, dan menghapus item keranjang belanja pelanggan dengan persistensi localStorage."
+ */
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { CartItem } from '@/shared/types/product';
 

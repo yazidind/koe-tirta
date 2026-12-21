@@ -1,3 +1,8 @@
+/**
+ * Modul: Fondasi Bersama (Kelompok 2) (Kelompok 2)
+ * AI Prompt: "Buatkan fungsi validasi payload API backend untuk memastikan field wajib, angka positif, dan format input terpenuhi."
+ */
+
 export interface ValidationResult {
   valid: boolean;
   error?: string;

@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan halaman detail produk berdasarkan slug (U3) yang menampilkan informasi lengkap produk kopi, gambar, deskripsi, dan komponen pemilih varian."
+ */
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';

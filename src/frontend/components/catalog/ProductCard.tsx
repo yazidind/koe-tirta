@@ -1,3 +1,8 @@
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan komponen kartu produk ProductCard.tsx untuk menampilkan gambar, kategori, harga dasar, status stok, dan tautan ke halaman detail produk."
+ */
+
 import React from 'react';
 import Link from 'next/link';
 import { Coffee, ArrowRight, CheckCircle2, XCircle } from 'lucide-react';

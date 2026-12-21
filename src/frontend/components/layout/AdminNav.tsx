@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Modul: Manajemen Katalog (Daeven Natan S M)
+ * AI Prompt: "Buatkan komponen navigasi sidebar/tab AdminNav.tsx untuk halaman panel admin dan superadmin agar konsisten antarmodul."
+ */
+
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -12,6 +17,11 @@ import {
   Users,
   History,
   Store,
+  Megaphone,
+  Star,
+  Flame,
+  TicketPercent,
+  BarChart3,
 } from 'lucide-react';
 
 export function AdminNav() {
@@ -23,6 +33,11 @@ export function AdminNav() {
     { href: '/admin/produk', label: 'Produk & Varian (A3-A5)', icon: Coffee },
     { href: '/admin/pembayaran', label: 'Verifikasi Bayar (A6)', icon: CreditCard },
     { href: '/admin/pesanan', label: 'Kelola Pesanan (A7)', icon: ClipboardCheck },
+    { href: '/admin/pengumuman', label: 'Pengumuman (B1)', icon: Megaphone },
+    { href: '/admin/ulasan', label: 'Ulasan (B2)', icon: Star },
+    { href: '/admin/roast-batch', label: 'Roast Batch (B3)', icon: Flame },
+    { href: '/admin/voucher', label: 'Voucher (B4)', icon: TicketPercent },
+    { href: '/admin/laporan', label: 'Laporan (C1)', icon: BarChart3 },
   ];
 
   const superadminLinks = [

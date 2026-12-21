@@ -1,3 +1,8 @@
+/**
+ * Modul: Checkout & Pembayaran (Alfredo Budi Dwi S)
+ * AI Prompt: "Buatkan service layer payment.service.ts untuk menyimpan unggahan bukti pembayaran dan transaksi verifikasi/penolakan pembayaran sekaligus memperbarui status pesanan di PostgreSQL."
+ */
+
 import { query, withTransaction } from '@/backend/lib/db';
 import { Payment, PaymentStatus, SubmitPaymentPayload } from '@/shared/types/order';
 
